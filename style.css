@@ -1,0 +1,89 @@
+/* 기본 레이아웃 (준형님 원본 유지) */
+html, body { height: 100%; margin: 0; overflow: hidden; font-family: 'Plus Jakarta Sans', Arial, sans-serif; background-color: #fff; color: #333; display: flex; flex-direction: column; }
+header { background: #fff; padding: 15px 20px; text-align: center; border-bottom: 1px solid #eee; flex-shrink: 0; }
+.header-content { display: flex; justify-content: center; align-items: center; position: relative; max-width: 1000px; margin: 0 auto; }
+h1 { color: #e91e63; margin: 0; font-size: 22px; }
+.lang-selector button { padding: 4px 8px; border: 1px solid #ddd; background: white; cursor: pointer; border-radius: 4px; font-size: 11px; }
+.region-selector { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+.region-btn { padding: 6px 14px; border: 1px solid #ddd; background: white; border-radius: 20px; cursor: pointer; font-size: 12px; }
+.region-btn.active { background: #e91e63; color: white; border-color: #e91e63; }
+#region-name { margin: 8px 0 0; font-weight: bold; color: #777; font-size: 13px; }
+
+main { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+#map { flex: 1; width: 100%; z-index: 1; }
+.scroll-container { display: flex; overflow-x: auto; padding: 15px; gap: 15px; background: #fff; border-top: 1px solid #eee; flex-shrink: 0; scrollbar-width: none; }
+.card { min-width: 150px; background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #eee; cursor: pointer; transition: 0.2s; }
+.card img { width: 100%; height: 90px; object-fit: cover; }
+.card h3 { margin: 8px; font-size: 13px; }
+.badge { display: inline-block; background: #f8f8f8; padding: 2px 8px; border-radius: 4px; font-size: 11px; margin: 0 8px 8px; color: #666; }
+
+/* 상세 패널 */
+#detail-panel { position: fixed; top: 0; right: 0; width: 100%; max-width: 400px; height: 100%; background: white; z-index: 2000; box-shadow: -5px 0 20px rgba(0,0,0,0.1); transition: transform 0.3s ease; }
+#detail-panel.hidden { transform: translateX(100%); }
+.panel-content { height: 100%; overflow-y: auto; position: relative; }
+#close-btn { position: absolute; top: 15px; left: 15px; width: 35px; height: 35px; border-radius: 50%; border: none; background: rgba(0,0,0,0.6); color: white; font-size: 20px; cursor: pointer; z-index: 10; }
+#detail-image { width: 100%; height: 230px; object-fit: cover; }
+.padding-box { padding: 20px; }
+
+/* 마커 디자인 */
+.custom-div-icon { background: none; border: none; }
+.marker-container { display: flex; flex-direction: column; align-items: center; }
+.marker-pin { width: 30px; height: 30px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); display: flex; align-items: center; justify-content: center; border: 2px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+.coupon-count { transform: rotate(45deg); color: white; font-weight: bold; font-size: 11px; }
+.marker-label { background: white; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; margin-top: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); white-space: nowrap; }
+.marker-open { background: #2fb344; }
+.marker-preparing { background: #f59f00; }
+.marker-closed { background: #d63939; }
+
+/* 길찾기 버튼 */
+#route-btn { width: 100%; padding: 13px; background: #03C75A; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 10px; font-size: 14px; }
+.status-badge { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-size: 11px; margin-bottom: 8px; }
+.status-open { background: #2fb344; }
+.status-preparing { background: #f59f00; }
+.status-closed { background: #d63939; }
+
+/* 🎁 쿠폰 꾸미기 */
+.coupon-item {
+    background: #fff9fa;
+    border: 2px dashed #e91e63;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    font-weight: 800;
+    color: #e91e63;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(233, 30, 99, 0.1);
+}
+/* 쿠폰 홈 디자인 */
+.coupon-item::before, .coupon-item::after {
+    content: ''; position: absolute; top: 50%; width: 14px; height: 14px;
+    background-color: white; border-radius: 50%; transform: translateY(-50%); border: 1px solid #eee;
+}
+.coupon-item::before { left: -8px; }
+.coupon-item::after { right: -8px; }
+
+/* 🔥 예약 & 구매 버튼 강화 */
+.button-group { display: flex; gap: 12px; margin: 30px 0 10px; }
+#reserve-btn, #buy-btn { 
+    flex: 1; padding: 22px 10px; border: none; border-radius: 16px; 
+    font-size: 18px; font-weight: 850; cursor: pointer; color: white;
+    transition: all 0.2s ease; box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+#reserve-btn { background: #333; }
+#buy-btn { background: #e91e63; }
+#reserve-btn:active, #buy-btn:active { transform: scale(0.96); }
+
+/* 리뷰 디자인 (원본 유지) */
+.review-item { background: #f9f9f9; padding: 12px 15px; border-radius: 12px; margin-bottom: 10px; border: 1px solid #f0f0f0; }
+.review-top { display: flex; justify-content: space-between; margin-bottom: 5px; }
+.review-author { font-weight: bold; font-size: 13px; }
+.review-stars { color: #ffc107; font-size: 12px; }
+.review-text { font-size: 13px; color: #666; line-height: 1.5; }
+.review-form { background: #fff; border: 1px solid #eee; padding: 15px; border-radius: 12px; margin-top: 15px; }
+.input-group { display: flex; gap: 10px; margin-bottom: 10px; }
+#review-author, #review-rating { padding: 8px; border: 1px solid #ddd; border-radius: 6px; font-size: 12px; }
+#review-content { width: 100%; height: 70px; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 12px; resize: none; margin-bottom: 10px; box-sizing: border-box; }
+#review-submit-btn { width: 100%; padding: 10px; background: #333; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
